@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Data files are pinned by SHA-256: git must never rewrite their line endings.
+data/** -text
+*.xlsx binary
+*.png binary

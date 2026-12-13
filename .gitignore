@@ -1,0 +1,34 @@
+# Python and tools
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Data: downloads and everything built from them stay out of git...
+data/*
+!data/README.md
+!data/SHA256SUMS
+# ...except the two hand-downloaded code lists (small, public), so CI and the refresh can use them.
+!data/raw/
+data/raw/*
+!data/raw/critical_list/
+!data/raw/concordance/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Built site
+_site/
+
+# Secrets
+.env
+
+# Private study notes never enter this repository
+study/
+.hypothesis/
