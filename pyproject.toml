@@ -1,0 +1,68 @@
+[project]
+name = "trade-triage"
+version = "1.0.0"
+description = "Which imports are critical, concentrated and geopolitically distant? A reproducible pipeline over CEPII BACI, the US critical-supply-chain list and UN voting data."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb==2.0.1",
+    "dbt-core==1.12.8",
+    "dbt-duckdb==1.11.1",
+    "httpx==0.29.0",
+    "openpyxl==3.1.5",
+    "pyarrow==26.0.1",
+    "pydantic==2.14.4",
+    "scikit-learn==1.9.1",
+    "tomlkit==0.15.3",
+    "typer==0.29.3",
+]
+
+[project.optional-dependencies]
+llm = ["ollama==0.6.5"]
+
+[project.scripts]
+triage = "trade_triage.cli:app"
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.170.29",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PTH", "S"]
+# E501: the formatter decides line length; long strings and SQL stay readable on one line.
+ignore = ["E501", "S101", "S608", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "PTH"]
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers"
+testpaths = ["tests"]
+markers = [
+    "real: needs the real downloaded data (skipped unless TRIAGE_REAL=1)",
+    "slow: builds the whole synthetic warehouse",
+]
+
+[tool.coverage.run]
+source = ["trade_triage"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true
+exclude_also = ["if __name__ == .__main__.:", "raise NotImplementedError"]

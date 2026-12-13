@@ -1,0 +1,18 @@
+name: Data quality
+description: A source changed, a test failed on real data, or a number looks wrong
+labels: ["type:data"]
+body:
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source
+      options: [BACI, UN ideal points, ITA critical list, HS concordance, other]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (failing dbt test, query, numbers)
+      render: text
+    validations:
+      required: true
