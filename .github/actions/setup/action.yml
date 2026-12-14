@@ -1,0 +1,17 @@
+name: Set up the project
+description: uv, the pinned Python, and the locked dependencies, with a cache. Used by every job.
+inputs:
+  extras:
+    description: "Extra uv sync flags, e.g. --extra llm"
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v10.4.2
+      with:
+        enable-cache: true
+        cache-dependency-glob: uv.lock
+    - name: Install Python and dependencies (exactly as locked)
+      shell: bash
+      run: uv sync --locked --all-groups ${{ inputs.extras }}
